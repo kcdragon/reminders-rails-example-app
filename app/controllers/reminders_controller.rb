@@ -7,10 +7,6 @@ class RemindersController < ApplicationController
     @reminder = Reminder.find(params.expect(:id))
   end
 
-  def new
-    @reminder = Reminder.new
-  end
-
   def edit
     @reminder = Reminder.find(params.expect(:id))
   end
@@ -30,11 +26,7 @@ class RemindersController < ApplicationController
   def destroy
     reminder = Reminder.find(params.expect(:id))
     reminder.destroy!
-    respond_to do |format|
-      format.turbo_stream do
-        render turbo_stream: turbo_stream.remove(reminder)
-      end
-    end
+    redirect_to reminders_path, status: :see_other
   end
 
   private

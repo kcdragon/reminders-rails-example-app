@@ -1,3 +1,5 @@
-<%= turbo_frame_tag dom_id(@reminder) do %>
-  <%= render "form", reminder: @reminder %>
-<% end %>
+<% content_for :title, "Edit Reminder" %>
+
+<h1 class="text-2xl font-bold mb-4">Edit Reminder</h1>
+
+<%= render "form", reminder: @reminder %>
